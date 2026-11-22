@@ -30,6 +30,28 @@
     }
     measureNav();
 
+    // ---- Hero too tall to hold ------------------------------------------
+    // The hero holds still and fades as you scroll (style.css). If its
+    // content is taller than the screen, the bottom would fade before it is
+    // seen, so it scrolls like any section instead.
+    var heroEl = document.querySelector(".hero");
+    var heroIn = heroEl && heroEl.querySelector(".hero-inner");
+    function checkHero() {
+        if (!heroIn) return;
+        heroEl.classList.remove("is-tall");
+        var content = 0;
+        Array.prototype.forEach.call(heroIn.children, function (c) {
+            var cs = getComputedStyle(c);
+            if (cs.position !== "absolute") content += c.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+        });
+        var pad = parseFloat(getComputedStyle(heroIn).paddingTop) + parseFloat(getComputedStyle(heroIn).paddingBottom);
+        heroEl.classList.toggle("is-tall", content + pad > window.innerHeight - navH + 1);
+    }
+    checkHero();
+    window.addEventListener("load", checkHero);
+    window.addEventListener("resize", function () { measureNav(); checkHero(); });
+    document.addEventListener("langToggled", checkHero);
+
     // ---- Progress bar -------------------------------------------------
     var bar = document.createElement("div");
     bar.className = "scroll-progress";
@@ -103,6 +125,9 @@
     // they are left out of the reveals.
     var flowBox = document.querySelector(".flow");
     var pinWanted = !!flowBox && !reduce;
+    // The projects row used to pin and slide sideways; it read as three extra
+    // screens of scrolling, so it stays a plain grid now.
+    var HS_PIN = false;
 
     function blocks(section) {
         var kids = section.querySelectorAll(
@@ -111,7 +136,9 @@
             ".contact-form, .contact-card"
         );
         kids = Array.prototype.filter.call(kids, function (el) {
-            return !(pinWanted && el.closest(".flow, .hscroll, .exp"));
+            // The project deck (deck.js) moves its own cards.
+            if (el.closest(".deck") && !reduce) return false;
+            return !(pinWanted && el.closest(HS_PIN ? ".flow, .hscroll, .exp" : ".flow, .exp"));
         });
         return kids.length ? kids : [section];
     }
@@ -326,7 +353,7 @@
             setPinned(vh >= 560);
             if (pinned) {
                 var pinH = vh - navH;
-                var stepLen = Math.round(vh * (window.innerWidth <= 760 ? 0.6 : 0.72));
+                var stepLen = Math.round(vh * 0.42);
                 flow.style.setProperty("--pin-h", pinH + "px");
                 flow.style.height = (pinH + stepLen * flowSteps.length) + "px";
                 // A stage that does not fit the screen would be cut off:
@@ -440,7 +467,7 @@
 
     function measureHs() {
         if (!hs) return;
-        if (!pinWanted || window.innerHeight < 520) { unpinHs(); return; }
+        if (!HS_PIN || !pinWanted || window.innerHeight < 520) { unpinHs(); return; }
         hs.classList.add("is-pinned");
         var pinH = window.innerHeight - navH;
         hs.style.setProperty("--pin-h", pinH + "px");

@@ -22,6 +22,9 @@
     --body: #4d4d4d;
     /* #888 failed contrast on #fafafa (3.4:1); this passes 4.5:1 */
     --mute: #6f6f6f;
+    /* Quiet labels (step numbers, waiting captions). #a1a1a1 read at 2.5:1;
+       this keeps them quieter than --mute and still passes 4.5:1. */
+    --dim: #737373;
     --on-primary: #ffffff;
 
     /* The single permitted accent: link blue */
@@ -146,198 +149,6 @@ main:focus {
     text-transform: uppercase;
 }
 
-/* ---------- Backdrop: soft shapes ----------
-   A few large, very faint shapes behind the page: three tints, a ring with
-   a dot circling it, a rounded square, a pill and some crosshairs. Where
-   the browser supports scroll timelines they drift at different speeds as
-   the page scrolls, so the surface has depth. Colour stays low enough that
-   text on top reads as if the page were plain. */
-.backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.bd {
-    position: absolute;
-    display: block;
-}
-
-.bd-orb {
-    border-radius: 50%;
-}
-
-.bd-orb-a {
-    width: 70vmax;
-    height: 70vmax;
-    left: -24vmax;
-    top: -26vmax;
-    background: radial-gradient(closest-side, rgba(0, 112, 243, 0.12), rgba(0, 112, 243, 0.04) 55%, rgba(0, 112, 243, 0));
-}
-
-.bd-orb-b {
-    width: 58vmax;
-    height: 58vmax;
-    right: -26vmax;
-    top: 34vh;
-    background: radial-gradient(closest-side, rgba(124, 92, 255, 0.085), rgba(124, 92, 255, 0));
-}
-
-.bd-orb-c {
-    width: 50vmax;
-    height: 50vmax;
-    left: 12vw;
-    bottom: -34vmax;
-    background: radial-gradient(closest-side, rgba(255, 138, 76, 0.075), rgba(255, 138, 76, 0));
-}
-
-.bd-ring {
-    width: min(58vw, 600px);
-    aspect-ratio: 1;
-    right: max(-14vw, -160px);
-    top: 9vh;
-    border: 1px solid rgba(23, 23, 23, 0.085);
-    border-radius: 50%;
-}
-
-.bd-ring::before {
-    content: "";
-    position: absolute;
-    inset: 14%;
-    border: 1px dashed rgba(23, 23, 23, 0.07);
-    border-radius: 50%;
-}
-
-/* The dot that circles the ring. */
-.bd-sat {
-    position: absolute;
-    inset: -5px;
-    border-radius: 50%;
-}
-
-.bd-sat::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 0;
-    width: 9px;
-    height: 9px;
-    margin-left: -4.5px;
-    border-radius: 50%;
-    background: var(--link);
-    box-shadow: 0 0 0 5px rgba(0, 112, 243, 0.1);
-}
-
-.bd-square {
-    width: clamp(120px, 16vw, 220px);
-    aspect-ratio: 1;
-    left: 3vw;
-    top: 66vh;
-    border: 1px solid rgba(23, 23, 23, 0.08);
-    border-radius: 28%;
-    rotate: -14deg;
-}
-
-.bd-pill {
-    width: clamp(90px, 11vw, 150px);
-    height: clamp(34px, 4vw, 52px);
-    right: 14vw;
-    bottom: 12vh;
-    border-radius: 999px;
-    background: rgba(0, 112, 243, 0.06);
-    rotate: 24deg;
-}
-
-.bd-plus {
-    width: 15px;
-    height: 15px;
-    background:
-        linear-gradient(rgba(23, 23, 23, 0.26), rgba(23, 23, 23, 0.26)) center / 100% 1px no-repeat,
-        linear-gradient(rgba(23, 23, 23, 0.26), rgba(23, 23, 23, 0.26)) center / 1px 100% no-repeat;
-}
-
-.bd-plus-a { left: 46vw; top: 18vh; }
-.bd-plus-b { left: 9vw; top: 40vh; }
-.bd-plus-c { right: 32vw; top: 84vh; }
-
-@media (max-width: 760px) {
-    .bd-ring {
-        width: 78vw;
-        right: -34vw;
-        top: 6vh;
-    }
-
-    .bd-square {
-        left: -10vw;
-        top: 72vh;
-    }
-
-    .bd-plus-a { left: 70vw; top: 46vh; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .bd-sat {
-        animation: bd-orbit 48s linear infinite;
-    }
-
-    .bd-orb {
-        animation: bd-breathe 16s ease-in-out infinite alternate;
-    }
-
-    .bd-orb-b { animation-duration: 21s; }
-    .bd-orb-c { animation-duration: 18s; animation-delay: -6s; }
-}
-
-@keyframes bd-orbit {
-    to { rotate: 360deg; }
-}
-
-@keyframes bd-breathe {
-    to { scale: 1.12; }
-}
-
-/* Drift with the scroll. Each shape has its own distance, so near and far
-   shapes separate as you go down. Runs off the main thread. */
-@supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .backdrop {
-            --dy: 0;
-        }
-
-        .bd-ring,
-        .bd-square,
-        .bd-pill,
-        .bd-plus {
-            animation: bd-drift linear both;
-            animation-timeline: scroll(root);
-        }
-
-        .bd-orb {
-            animation: bd-breathe 16s ease-in-out infinite alternate, bd-drift linear both;
-            animation-timeline: auto, scroll(root);
-        }
-
-        .bd-orb-b { animation-duration: 21s, auto; }
-        .bd-orb-c { animation-duration: 18s, auto; animation-delay: -6s, 0s; }
-
-        .bd-orb-a { --dy: -38vh; }
-        .bd-orb-b { --dy: -70vh; }
-        .bd-orb-c { --dy: -52vh; }
-        .bd-ring { --dy: -46vh; --dr: 40deg; }
-        .bd-square { --dy: -120vh; --dr: 70deg; }
-        .bd-pill { --dy: -90vh; --dr: -40deg; }
-        .bd-plus-a { --dy: -150vh; }
-        .bd-plus-b { --dy: -95vh; }
-        .bd-plus-c { --dy: -170vh; }
-    }
-}
-
-@keyframes bd-drift {
-    to { transform: translate3d(0, var(--dy, 0), 0) rotate(var(--dr, 0deg)); }
-}
-
 /* Page content sits above the canvas. The nav is left out on purpose: it is
    sticky with its own z-index already. */
 main,
@@ -450,15 +261,22 @@ main,
     font-size: 12px;
     color: var(--ink);
     background: var(--canvas);
-    border: 1px solid var(--hairline);
+    border: 1px solid #d6d6d6;
     border-radius: 6px;
+    box-shadow: 0 1px 0 #d6d6d6;
     height: 28px;
     padding: 0 0.6rem;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, transform 0.12s;
 }
 
 .lang-btn:hover {
-    border-color: var(--hairline-strong);
+    border-color: var(--ink);
+}
+
+.lang-btn:active,
+.contact-copy:active {
+    transform: translateY(1px);
+    box-shadow: none;
 }
 
 .lang-btn .on {
@@ -639,14 +457,6 @@ main {
     height: 7px;
     border-radius: 50%;
     background: var(--link);
-    box-shadow: 0 0 0 0 rgba(0, 112, 243, 0.4);
-    animation: pulse 2.4s infinite;
-}
-
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(0, 112, 243, 0.4); }
-    70% { box-shadow: 0 0 0 7px rgba(0, 112, 243, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 112, 243, 0); }
 }
 
 .hero-title {
@@ -702,56 +512,166 @@ main {
     color: var(--ink);
 }
 
-/* ---------- Buttons (pills) ---------- */
+/* The headline's "out the door": a blue rule under it that sweeps across
+   once when the page opens. */
+.hero-mark {
+    position: relative;
+    font-style: normal;
+    white-space: nowrap;
+}
+
+.hero-mark::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.02em;
+    height: 0.075em;
+    min-height: 3px;
+    border-radius: 2px;
+    background: var(--link);
+    transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-mark::after {
+        animation: mark-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.9s both;
+    }
+
+    .hero-mark.is-sweep::after {
+        animation: mark-sweep 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+}
+
+@keyframes mark-in {
+    from { transform: scaleX(0); }
+}
+
+@keyframes mark-sweep {
+    0% { transform-origin: 100% 50%; transform: scaleX(1); }
+    45% { transform-origin: 100% 50%; transform: scaleX(0); }
+    46% { transform-origin: 0 50%; transform: scaleX(0); }
+    100% { transform-origin: 0 50%; transform: scaleX(1); }
+}
+
+/* When the hero is taller than the screen (a narrow or short window), it
+   scrolls like any section instead of holding and fading, so nothing at its
+   foot fades before it is seen. motion.js sets .is-tall. */
+.hero.is-tall {
+    height: auto;
+}
+
+.hero.is-tall .hero-inner,
+.hero.is-tall .hero-title {
+    position: relative;
+    top: auto;
+    animation: none;
+}
+
+/* ---------- Buttons ----------
+   A label and an arrow cell split by a hairline, like a tab on a shipping
+   label. Hover sends the arrow out and back in; a press sinks 1px.
+   Links that leave the site get ↗, the rest →. */
 .btn {
+    --cell: rgba(255, 255, 255, 0.12);
+    position: relative;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 1.05rem;
     height: 44px;
-    padding: 0 1.3rem;
-    border-radius: 100px;
-    font-size: 16px;
+    padding: 0 0 0 1.05rem;
+    border-radius: 8px;
+    font-size: 15px;
     font-weight: 500;
     letter-spacing: -0.01em;
+    line-height: 1;
     border: 1px solid transparent;
-    transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.12s;
+}
+
+.btn::after {
+    content: "→";
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    border-left: 1px solid var(--cell);
+}
+
+a.btn[target="_blank"]::after {
+    content: "↗";
 }
 
 .btn-primary {
     background: var(--ink);
     color: var(--on-primary);
+    box-shadow: 0 1px 0 #000, 0 8px 18px -10px rgba(0, 0, 0, 0.5);
 }
 
 .btn-primary:hover {
     background: #000;
     color: #fff;
-    transform: translateY(-1px);
 }
 
 .btn-secondary {
+    --cell: var(--hairline);
     background: var(--canvas);
     color: var(--ink);
-    border-color: var(--hairline);
+    border-color: #d6d6d6;
+    box-shadow: 0 1px 0 #d6d6d6;
 }
 
 .btn-secondary:hover {
-    border-color: var(--hairline-strong);
+    border-color: var(--ink);
     color: var(--ink);
-    transform: translateY(-1px);
+    --cell: var(--ink);
 }
 
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn:hover::after {
+        animation: btn-arrow 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+
+@keyframes btn-arrow {
+    0% { text-indent: 0; }
+    45% { text-indent: 40px; opacity: 0; }
+    46% { text-indent: -40px; opacity: 0; }
+    100% { text-indent: 0; opacity: 1; }
+}
+
+/* Text button: an underline that draws in from the left. */
 .btn-ghost {
-    color: var(--body);
-    /* Text-only: no side padding, so it lines up when it wraps. */
+    height: 44px;
     padding: 0;
+    gap: 0.35rem;
+    border-radius: 0;
+    overflow: visible;
+    color: var(--body);
+    background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0 1px no-repeat;
+    transition: color 0.2s, background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-ghost:hover {
     color: var(--ink);
+    background-size: 100% 1px;
 }
 
-.btn-ghost::after {
-    content: " ↗";
+.btn-ghost::after,
+a.btn-ghost[target="_blank"]::after {
+    content: "↗";
+    width: auto;
+    border: 0;
+    font-size: 14px;
 }
 
 /* ---------- Section heads ---------- */
@@ -960,7 +880,7 @@ main {
 }
 
 .flow-no {
-    color: var(--hairline-strong);
+    color: var(--dim);
     margin-right: 0.35rem;
 }
 
@@ -981,12 +901,12 @@ main {
     max-width: 26ch;
     font-size: 13.5px;
     line-height: 1.45;
-    color: var(--hairline-strong);
+    color: var(--dim);
     transition: color 0.35s ease;
 }
 
 .flow-step.is-on .flow-cap {
-    color: var(--mute);
+    color: var(--body);
 }
 
 .flow-name {
@@ -1491,6 +1411,148 @@ button:hover .link-arrow,
     color: #0550ae;
 }
 
+/* ---------- Projects: a dealt deck (deck.js) ----------
+   With motion allowed, deck.js adds .is-deck: the section holds under the
+   nav and the scroll deals the cards from one pile to another. Without it
+   the cards are the grid above. */
+.deck-meta {
+    display: none;
+}
+
+.deck.is-deck .deck-pin {
+    position: sticky;
+    top: var(--nav-h, 64px);
+    height: var(--pin-h, 80vh);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.2rem, 3.5vh, 2rem);
+}
+
+.deck.is-deck .deck-cards {
+    --cw: min(430px, 80vw, calc((100svh - 64px - 330px) * 1.45));
+    display: grid;
+    grid-template-columns: var(--cw);
+    gap: 0;
+    place-items: start;
+}
+
+.deck.is-deck .card {
+    grid-area: 1 / 1;
+    width: var(--cw);
+    padding: 2.4rem 0.7rem 1.1rem;
+    gap: 0.3rem;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    box-shadow: 0 1px 1px #0000000a, 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+    transform-origin: 50% 85%;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    animation: none !important;
+}
+
+.deck.is-deck .card:not(.is-top) {
+    pointer-events: none;
+}
+
+/* The card's number, top left, and a fine rule under it. */
+.deck.is-deck .card::before {
+    content: attr(data-no);
+    position: absolute;
+    top: 0.95rem;
+    left: 1.05rem;
+    right: 1.05rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+}
+
+.deck.is-deck .card {
+    position: relative;
+}
+
+.deck.is-deck .card-open,
+.deck.is-deck .card-link {
+    padding-inline: 0.35rem;
+}
+
+.deck.is-deck .card-open {
+    padding-inline: 0;
+}
+
+.deck.is-deck .card-open > :not(.card-visual) {
+    padding-inline: 0.35rem;
+}
+
+.deck.is-deck .card-visual {
+    border-radius: 10px;
+    box-shadow: none;
+    margin-bottom: 0.7rem;
+}
+
+.deck.is-deck .card:hover .card-visual,
+.deck.is-deck .card-open:hover .card-visual {
+    transform: none;
+    box-shadow: none;
+}
+
+.deck.is-deck .card-link {
+    margin-top: 0.2rem;
+    margin-left: 0.35rem;
+}
+
+.deck.is-deck .deck-meta {
+    display: flex;
+    margin-top: 2.6rem;
+    align-items: center;
+    gap: 1rem;
+    width: min(var(--maxw), 100%);
+    padding: 0 var(--gutter);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--mute);
+}
+
+.deck-now {
+    color: var(--ink);
+}
+
+.deck-bar {
+    position: relative;
+    flex: 1;
+    max-width: 220px;
+    height: 1px;
+    background: var(--hairline);
+}
+
+.deck-bar > span {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+}
+
+.deck-hint {
+    margin-left: auto;
+}
+
+@media (max-width: 760px) {
+    .deck-hint {
+        display: none;
+    }
+}
+
 /* ---------- About ---------- */
 .about {
     display: grid;
@@ -1705,17 +1767,17 @@ button:hover .link-arrow,
     font-family: var(--font-mono);
     font-size: 12px;
     line-height: 16px;
-    color: var(--hairline-strong);
+    color: var(--dim);
 }
 
 .tl-arrow {
-    color: var(--hairline-strong);
+    color: var(--dim);
     font-weight: 500;
     margin: 0 0.15em;
 }
 
 .exp.is-stack .timeline {
-    padding-bottom: 18vh;
+    padding-bottom: 6vh;
 }
 
 .exp.is-stack .tl-item {
@@ -1726,7 +1788,7 @@ button:hover .link-arrow,
     align-items: start;
     gap: 1rem clamp(1.5rem, 5vw, 4rem);
     min-height: min(300px, 40vh);
-    margin-bottom: 26vh;
+    margin-bottom: 12vh;
     padding: clamp(1.5rem, 4vw, 2.8rem);
     background: var(--canvas);
     border: 1px solid var(--hairline);
@@ -1906,7 +1968,24 @@ button:hover .link-arrow,
 }
 
 /* ---------- Contact: the email card ---------- */
+/* ---------- Gian between the pages (gian.js) ----------
+   Pixel Gian from PUTUS!, standing on the contact card (the hero has its own
+   Gian in warehouse.js). gian.js sizes each canvas in whole device pixels. */
+.gian {
+    display: block;
+    image-rendering: pixelated;
+    cursor: pointer;
+}
+
+.gian-contact {
+    position: absolute;
+    right: 1.5rem;
+    bottom: calc(100% - 1px);
+}
+
 .contact-card {
+    position: relative;
+    margin-top: 5.5rem;
     background: var(--canvas);
     border: 1px solid var(--hairline);
     border-radius: 12px;
@@ -1949,9 +2028,10 @@ button:hover .link-arrow,
     font-size: 12px;
     color: var(--body);
     background: var(--canvas-soft);
-    border: 1px solid var(--hairline);
-    border-radius: 999px;
-    padding: 0.35rem 0.85rem;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    box-shadow: 0 1px 0 #d6d6d6;
+    padding: 0.35rem 0.75rem;
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
