@@ -149,8 +149,8 @@ main:focus {
     text-transform: uppercase;
 }
 
-/* Page content sits above the canvas. The nav is left out on purpose: it is
-   sticky with its own z-index already. */
+/* Page content stacks above anything fixed behind it. The nav is left out on
+   purpose: it is sticky with its own z-index already. */
 main,
 .footer {
     position: relative;
@@ -512,8 +512,8 @@ main {
     color: var(--ink);
 }
 
-/* The headline's "out the door": a blue rule under it that sweeps across
-   once when the page opens. */
+/* The headline's "out the door": a blue rule under it, drawn once when the
+   page opens. */
 .hero-mark {
     position: relative;
     font-style: normal;
@@ -538,20 +538,10 @@ main {
         animation: mark-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.9s both;
     }
 
-    .hero-mark.is-sweep::after {
-        animation: mark-sweep 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
-    }
 }
 
 @keyframes mark-in {
     from { transform: scaleX(0); }
-}
-
-@keyframes mark-sweep {
-    0% { transform-origin: 100% 50%; transform: scaleX(1); }
-    45% { transform-origin: 100% 50%; transform: scaleX(0); }
-    46% { transform-origin: 0 50%; transform: scaleX(0); }
-    100% { transform-origin: 0 50%; transform: scaleX(1); }
 }
 
 /* When the hero is taller than the screen (a narrow or short window), it
@@ -1608,6 +1598,203 @@ button:hover .link-arrow,
     color: var(--mute);
 }
 
+/* ---------- Projects: a dealt deck (deck.js) ----------
+   With motion allowed, deck.js adds .is-deck: the section holds under the
+   nav and the scroll deals the cards from one pile to another. Without it
+   the cards are the grid above. */
+.deck-meta {
+    display: none;
+}
+
+.deck.is-deck .deck-pin {
+    position: sticky;
+    top: var(--nav-h, 64px);
+    height: var(--pin-h, 80vh);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.2rem, 3.5vh, 2rem);
+}
+
+.deck.is-deck .deck-cards {
+    --cw: min(430px, 80vw, calc((100svh - 64px - 330px) * 1.45));
+    display: grid;
+    grid-template-columns: var(--cw);
+    gap: 0;
+    place-items: start;
+}
+
+.deck.is-deck .card {
+    grid-area: 1 / 1;
+    width: var(--cw);
+    padding: 2.4rem 0.7rem 1.1rem;
+    gap: 0.3rem;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    box-shadow: 0 1px 1px #0000000a, 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+    transform-origin: 50% 85%;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    animation: none !important;
+}
+
+.deck.is-deck .card:not(.is-top) {
+    pointer-events: none;
+}
+
+/* The card's number, top left, and a fine rule under it. */
+.deck.is-deck .card::before {
+    content: attr(data-no);
+    position: absolute;
+    top: 0.95rem;
+    left: 1.05rem;
+    right: 1.05rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+}
+
+.deck.is-deck .card {
+    position: relative;
+}
+
+.deck.is-deck .card-open,
+.deck.is-deck .card-link {
+    padding-inline: 0.35rem;
+}
+
+.deck.is-deck .card-open {
+    padding-inline: 0;
+}
+
+.deck.is-deck .card-open > :not(.card-visual) {
+    padding-inline: 0.35rem;
+}
+
+.deck.is-deck .card-visual {
+    border-radius: 10px;
+    box-shadow: none;
+    margin-bottom: 0.7rem;
+}
+
+.deck.is-deck .card:hover .card-visual,
+.deck.is-deck .card-open:hover .card-visual {
+    transform: none;
+    box-shadow: none;
+}
+
+.deck.is-deck .card-link {
+    margin-top: 0.2rem;
+    margin-left: 0.35rem;
+}
+
+.deck.is-deck .deck-meta {
+    display: flex;
+    margin-top: 2.6rem;
+    align-items: center;
+    gap: 1rem;
+    width: min(var(--maxw), 100%);
+    padding: 0 var(--gutter);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--mute);
+}
+
+.deck-now {
+    color: var(--ink);
+}
+
+.deck-bar {
+    position: relative;
+    flex: 1;
+    max-width: 220px;
+    height: 1px;
+    background: var(--hairline);
+}
+
+.deck-bar > span {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+}
+
+.deck-hint {
+    margin-left: auto;
+}
+
+@media (max-width: 760px) {
+    .deck-hint {
+        display: none;
+    }
+}
+
+/* ---------- About ---------- */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+}
+
+.about-text p {
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
+    line-height: 1.6;
+    color: var(--body);
+    margin-bottom: 1.1rem;
+}
+
+.about-text p:first-child {
+    color: var(--ink);
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem 1rem;
+    padding: 1.3rem;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    box-shadow: var(--shadow-2);
+}
+
+.facts dt {
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.3rem;
+}
+
+.facts dd {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--body);
+}
+
+.tools {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--mute);
+}
+
 /* ---------- Websites & apps: sideways gallery ----------
    With motion allowed, motion.js adds .is-pinned: the row of projects holds
    under the nav, full width, and scrolling down slides it sideways. Where
@@ -1969,8 +2156,7 @@ button:hover .link-arrow,
 
 /* ---------- Contact: the email card ---------- */
 /* ---------- Gian between the pages (gian.js) ----------
-   Pixel Gian from PUTUS!, standing on the contact card (the hero has its own
-   Gian in warehouse.js). gian.js sizes each canvas in whole device pixels. */
+   Pixel Gian from PUTUS!, standing on the contact card. gian.js sizes each canvas in whole device pixels. */
 .gian {
     display: block;
     image-rendering: pixelated;

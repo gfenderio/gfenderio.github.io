@@ -125,9 +125,6 @@
     // they are left out of the reveals.
     var flowBox = document.querySelector(".flow");
     var pinWanted = !!flowBox && !reduce;
-    // The projects row used to pin and slide sideways; it read as three extra
-    // screens of scrolling, so it stays a plain grid now.
-    var HS_PIN = false;
 
     function blocks(section) {
         var kids = section.querySelectorAll(
@@ -138,7 +135,7 @@
         kids = Array.prototype.filter.call(kids, function (el) {
             // The project deck (deck.js) moves its own cards.
             if (el.closest(".deck") && !reduce) return false;
-            return !(pinWanted && el.closest(HS_PIN ? ".flow, .hscroll, .exp" : ".flow, .exp"));
+            return !(pinWanted && el.closest(".flow, .exp"));
         });
         return kids.length ? kids : [section];
     }
@@ -445,87 +442,6 @@
         }
     }
 
-    // ---- Websites & apps: sideways gallery -------------------------------
-    // Pinned, the row of projects slides left as the page scrolls down, one
-    // pixel across for each pixel down. With scroll timelines the CSS does
-    // the moving from the numbers set here; otherwise it is moved here.
-    var hs = document.querySelector(".hscroll");
-    var hsPin = hs && hs.querySelector(".hscroll-pin");
-    var hsTrack = hs && hs.querySelector(".grid");
-    var hsBar = hs && hs.querySelector(".hscroll-bar > span");
-    var hsNow = hs && hs.querySelector(".hscroll-now");
-    var hsCards = hsTrack ? Array.prototype.slice.call(hsTrack.querySelectorAll(".card")) : [];
-    var hsGeo = null, hsCur = -1;
-    var timelines = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
-
-    function unpinHs() {
-        hs.classList.remove("is-pinned");
-        hs.style.height = "";
-        hsTrack.style.transform = "";
-        hsGeo = null;
-    }
-
-    function measureHs() {
-        if (!hs) return;
-        if (!HS_PIN || !pinWanted || window.innerHeight < 520) { unpinHs(); return; }
-        hs.classList.add("is-pinned");
-        var pinH = window.innerHeight - navH;
-        hs.style.setProperty("--pin-h", pinH + "px");
-        var pinW = hsPin.clientWidth;
-        var dist = Math.max(0, hsTrack.offsetWidth - pinW);
-        var meta = hs.querySelector(".hscroll-meta").offsetHeight;
-        // Nothing to slide, or the cards would not fit the screen: a grid.
-        if (dist < 40 || hsTrack.offsetHeight + meta + 32 > pinH) { unpinHs(); return; }
-        hs.style.height = (pinH + dist) + "px";
-        var start = pageTop(hs) - navH;
-        hs.style.setProperty("--hs-dist", -dist + "px");
-        hs.style.setProperty("--hs-start", start + "px");
-        hs.style.setProperty("--hs-end", (start + dist) + "px");
-        hsGeo = {
-            start: start,
-            dist: dist,
-            pinW: pinW,
-            xs: hsCards.map(function (c) { return c.offsetLeft + c.offsetWidth / 2; })
-        };
-        hsCur = -1;
-    }
-
-    // Tabbing to a card that is still off to the side: scroll the page to
-    // where that card sits in view, or the focus ring lands out of sight.
-    if (hs) {
-        hsTrack.addEventListener("focusin", function (e) {
-            if (!hsGeo) return;
-            var card = e.target.closest(".card");
-            if (!card) return;
-            var x = card.offsetLeft - (hsGeo.pinW - card.offsetWidth) / 2;
-            x = Math.max(0, Math.min(hsGeo.dist, x));
-            var y = hsGeo.start + x;
-            if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true });
-            else window.scrollTo(0, y);
-        });
-    }
-
-    function updateHs(y) {
-        if (!hsGeo) return;
-        var x = Math.max(0, Math.min(hsGeo.dist, y - hsGeo.start));
-        if (!timelines) {
-            hsTrack.style.transform = "translate3d(" + (-x).toFixed(1) + "px,0,0)";
-            hsBar.style.transform = "scaleX(" + (x / hsGeo.dist).toFixed(4) + ")";
-        }
-        // The counter names the card nearest the middle; at the end, the last.
-        var mid = x + hsGeo.pinW / 2, cur = 0, best = Infinity;
-        hsGeo.xs.forEach(function (cx, i) {
-            var d = Math.abs(cx - mid);
-            if (d < best) { best = d; cur = i; }
-        });
-        if (x >= hsGeo.dist - 2) cur = hsCards.length - 1;
-        if (x <= 2) cur = 0;
-        if (cur !== hsCur) {
-            hsCur = cur;
-            hsNow.textContent = "0" + (cur + 1);
-        }
-    }
-
     // ---- Experience: stacking cards -------------------------------------
     // The cards pin under the nav (CSS sticky, each a little lower than the
     // one before). A card counts as covered once the next one has reached
@@ -611,11 +527,9 @@
     }
 
     function measureMore() {
-        measureHs();
         measureExp();
         measureNavPill();
         var y = window.scrollY || window.pageYOffset || 0;
-        updateHs(y);
         updateExp();
         updateNavPill(y);
     }
@@ -648,7 +562,6 @@
         if (nav) nav.classList.toggle("is-scrolled", y > 12);
 
         updateFlow(y);
-        updateHs(y);
         updateExp();
         updateNavPill(y);
     }
