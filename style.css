@@ -3300,6 +3300,65 @@ html.games-dark .backdrop {
     display: block;
 }
 
+/* The Wavedash Challenge win: the award banner itself (pixel art from the game),
+   with one line under it, linked to the announcement. */
+.game-feat {
+    grid-area: feat;
+    display: block;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--canvas);
+    color: var(--body);
+    text-decoration: none;
+    box-shadow: var(--shadow-3);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.game-feat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.game-feat-text {
+    display: block;
+    padding: 0.6rem 0.85rem 0.7rem;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.game-feat-text strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.game-feat-text strong::before {
+    content: "🏆 ";
+}
+
+.game-feat:hover {
+    border-color: var(--hairline-strong);
+    box-shadow: var(--shadow-4);
+    transform: translateY(-1px);
+}
+
+.game-body:has(.game-feat) {
+    grid-template-areas:
+        "head feat"
+        "head pitch"
+        "head desc"
+        "head actions"
+        "head stack";
+}
+
+@media (max-width: 760px) {
+    .game-body:has(.game-feat) {
+        grid-template-areas: "head" "feat" "pitch" "desc" "actions" "stack";
+    }
+}
+
 /* Hover (or, on touch screens, scrolling it into view) plays a 10 second
    silent clip of the game over its cover. */
 .game-clip {
@@ -3326,6 +3385,7 @@ html.games-dark .backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .game-feat,
     .game-award,
     .backdrop,
     .game-clip {
