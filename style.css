@@ -1208,6 +1208,7 @@ a.btn-ghost[target="_blank"]::after {
 
 .itch-card .link-arrow {
     flex: none;
+    margin: 0;
     padding: 0.5rem 0.95rem;
     border-radius: 999px;
     background: var(--ink);
@@ -1228,6 +1229,22 @@ a.btn-ghost[target="_blank"]::after {
 
     .itch-card {
         justify-content: space-between;
+    }
+}
+
+/* The Indonesian button is too long to share a phone's width with the address. */
+@media (max-width: 430px) {
+    .itch-kicker {
+        display: none;
+    }
+
+    .itch-card {
+        padding: 0.5rem;
+    }
+
+    .itch-card .link-arrow {
+        flex: 1;
+        text-align: center;
     }
 }
 
@@ -1927,6 +1944,12 @@ button:hover .link-arrow,
 /* The company and its separator stay together on one line. */
 .tl-org {
     white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+    .tl-org {
+        white-space: normal;
+    }
 }
 
 .tl-body h3 a:hover {
