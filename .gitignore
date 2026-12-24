@@ -4,3 +4,6 @@
 .claude/
 skills-lock.json
 skills.md
+
+# brand render intermediates (tools/brand/build.py)
+tools/brand/out/

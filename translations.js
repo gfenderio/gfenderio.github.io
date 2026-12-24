@@ -19,7 +19,7 @@ const translations = {
         "nav.contact": "Contact",
 
         "hero.status": "Indonesia · Open to remote work",
-        "hero.title": "<span class=\"hero-line\">Full-stack engineer.</span><span class=\"hero-line\">I build the systems that get an order <em class=\"hero-mark\">out the door</em>.</span>",
+        "hero.title": "<span class=\"hero-line\">Full-stack engineer.</span><span class=\"hero-line\">I build the systems that get an order <em class=\"hero-mark\">out the door</em><span class=\"t-dot\">.</span></span>",
         "hero.lead": "At Kyou I build the systems for the stock side: the warehouse, the web and marketplaces, the stores and the events. I also train the warehouse team to use them. Outside work I design small games for game jams.",
         "hero.cta_work": "See the work",
         "hero.cta_play": "Play my games",
@@ -143,7 +143,7 @@ const translations = {
         "nav.contact": "Kontak",
 
         "hero.status": "Indonesia · Terbuka untuk kerja remote",
-        "hero.title": "<span class=\"hero-line\">Full-stack engineer.</span><span class=\"hero-line\">Saya membangun sistem yang memproses pesanan <em class=\"hero-mark\">sampai dikirim</em>.</span>",
+        "hero.title": "<span class=\"hero-line\">Full-stack engineer.</span><span class=\"hero-line\">Saya membangun sistem yang memproses pesanan <em class=\"hero-mark\">sampai dikirim</em><span class=\"t-dot\">.</span></span>",
         "hero.lead": "Di Kyou, saya membangun sistem untuk sisi stok: gudang, web dan marketplace, toko, sampai event. Saya juga melatih tim gudang memakainya. Di luar kantor, saya merancang game kecil untuk game jam.",
         "hero.cta_work": "Lihat hasil kerja",
         "hero.cta_play": "Main game saya",

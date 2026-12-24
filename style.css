@@ -1,8 +1,10 @@
 /* =========================================================
    Gilang Fenderio — portfolio
-   Design language: Vercel (B&W precision, Geist, hairlines,
-   stacked subtle shadows, pill CTAs, blue links only).
-   Ref: awesome-design-md / vercel
+   Design language: Fenderio "F." (see DESIGN.md). Black and white
+   precision, Geist, hairlines, stacked subtle shadows, pill CTAs.
+   One accent per mode: Studio red here, Arcade lime in the Games section.
+   The red period is the signature: it ends the logo, the nav wordmark and
+   every section title. It means "done, out the door".
 
    Layout: the work as four stages of Kyou's stock; a games section; side
    projects; experience as a journey of cards. Motion lives in motion.js;
@@ -27,9 +29,12 @@
     --dim: #737373;
     --on-primary: #ffffff;
 
-    /* The single permitted accent: link blue */
-    --link: #0070f3;
-    --link-deep: #0761d1;
+    /* The single permitted accent (Studio mode): kite red.
+       --brand is for marks only (the period, dots, lines): 4.0:1 on #fafafa.
+       Text uses the deeper reds: --link 5.5:1, --link-deep 6.3:1. */
+    --brand: #e63b2e;
+    --link: #c22a1e;
+    --link-deep: #b3261e;
 
     /* Stacked shadows */
     --shadow-2: 0px 1px 1px #00000005, 0px 2px 2px #0000000a;
@@ -90,8 +95,15 @@ button {
 }
 
 ::selection {
-    background: var(--ink);
+    background: var(--brand);
     color: #fff;
+}
+
+/* The signature period: logo, nav wordmark, section titles. */
+.brand-dot,
+.t-dot {
+    color: var(--brand);
+    transition: color 0.6s ease;
 }
 
 :focus-visible {
@@ -182,10 +194,21 @@ main,
 
 .brand {
     margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-weight: 600;
     font-size: 15px;
     letter-spacing: -0.02em;
     color: var(--ink);
+}
+
+/* The "F." mark: 22px, never smaller than 16px (DESIGN.md). */
+.brand-mark {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 5px;
 }
 
 .nav-links {
@@ -206,7 +229,7 @@ main,
     color: var(--ink);
 }
 
-/* The pill marks the part of the page you are in, and its blue line fills
+/* The pill marks the part of the page you are in, and its red line fills
    as you read through that part. motion.js sets its place and progress. */
 .nav-links {
     position: relative;
@@ -251,7 +274,7 @@ main,
     bottom: 4px;
     height: 1.5px;
     border-radius: 1px;
-    background: var(--link);
+    background: var(--brand);
     transform-origin: 0 50%;
     transform: scaleX(var(--pp, 0));
 }
@@ -456,7 +479,7 @@ main {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--link);
+    background: var(--brand);
 }
 
 .hero-title {
@@ -512,7 +535,7 @@ main {
     color: var(--ink);
 }
 
-/* The headline's "out the door": a blue rule under it, drawn once when the
+/* The headline's "out the door": a red rule under it, drawn once when the
    page opens. */
 .hero-mark {
     position: relative;
@@ -529,7 +552,7 @@ main {
     height: 0.075em;
     min-height: 3px;
     border-radius: 2px;
-    background: var(--link);
+    background: var(--brand);
     transform-origin: 0 50%;
 }
 
@@ -1402,8 +1425,7 @@ a.btn-ghost[target="_blank"]::after {
 .link-arrow {
     font-size: 14px;
     font-weight: 500;
-    /* Small text: the deeper blue from the theme passes 4.5:1 on #fafafa;
-       #0070f3 measures 4.36:1. */
+    /* Small text: the deepest red passes 4.5:1 with room (6.3:1 on #fafafa). */
     color: var(--link-deep);
     transition: color 0.15s;
 }
@@ -2604,6 +2626,11 @@ html:not(.js) .contact-copy {
         padding: 0.7rem 0;
         margin: -0.7rem 0;
     }
+
+    /* The wordmark holds the "F." mark beside the name: keep it a row. */
+    .brand {
+        display: inline-flex;
+    }
 }
 
 @media (max-width: 520px) {
@@ -3233,8 +3260,10 @@ html.games-dark {
     --body: #b9bad3;
     --mute: #8c8eae;
     --on-primary: #14141f;
-    --link: #f9c74f;
-    --link-deep: #ffd27a;
+    /* Arcade mode: lime replaces red while the Games section is on screen. */
+    --brand: #b4f000;
+    --link: #b4f000;
+    --link-deep: #d4ff5c;
     color-scheme: dark;
 }
 
@@ -3251,6 +3280,11 @@ html.games-dark {
 
 html.games-dark .nav.is-scrolled {
     background: rgba(20, 20, 31, 0.72);
+}
+
+/* The dark tile would melt into the night nav: give it a hairline edge. */
+html.games-dark .brand-mark {
+    box-shadow: 0 0 0 1px var(--hairline-strong);
 }
 
 html.games-dark .itch-card {

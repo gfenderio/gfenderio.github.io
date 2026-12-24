@@ -5,9 +5,9 @@
 export const PAL = {
   bg:     '#34375A', // dusk indigo, a step lighter than ink so ink outlines (Gian) still read
   night:  '#14141F', // outline, drop shadow, dither close
-  face:   '#F9C74F', // gold letter face
-  light:  '#FFF3B0', // top highlight (light from upper left)
-  shade:  '#E8833A', // right and bottom shade
+  face:   '#B4F000', // lime letter face (Fenderio Games accent, DESIGN.md)
+  light:  '#E9FF9E', // top highlight (light from upper left)
+  shade:  '#5F8F00', // right and bottom shade
   cream:  '#F2EFE8', // GAMES, prompts
   white:  '#FFFFFF', // lock flash, shine, stars
   dim:    '#4C5079', // far background stars

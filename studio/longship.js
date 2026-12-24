@@ -2,7 +2,7 @@
 // Red and white striped square sail on a yard, the last pixel burning cyan at the masthead, a row of
 // round shields along the gunwale, a serpent prow at the bow and a curled stern. No runes or emblems.
 // Same rules as the characters: ink outline, light from the upper left, shade right and bottom.
-import { PAL } from './logo.js?v=20261224a';
+import { PAL } from './logo.js?v=20261225a';
 
 const C = {
   K: PAL.ink, W: PAL.woodL, w: PAL.wood, d: PAL.woodD, M: PAL.woodD,

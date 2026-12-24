@@ -1,0 +1,19 @@
+﻿# Screenshots tools/brand/out/*.html into the site's PNG icons with headless Edge.
+# Run from anywhere after build.py.
+$repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
+$out  = Join-Path $PSScriptRoot 'out'
+$edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+$jobs = @(
+    @{ html = 'favicon-32.html';       png = 'favicon-32.png';         w = 32;   h = 32  },
+    @{ html = 'apple-touch-icon.html'; png = 'apple-touch-icon.png';   w = 180;  h = 180 },
+    @{ html = 'og-image.html';         png = 'assets\og-image.png';    w = 1200; h = 630 }
+)
+foreach ($j in $jobs) {
+    $src = 'file:///' + ((Join-Path $out $j.html) -replace '\\', '/')
+    $dst = Join-Path $repo $j.png
+    $a = @('--headless=new', '--disable-gpu', '--hide-scrollbars', '--default-background-color=00000000',
+              '--virtual-time-budget=4000', "--user-data-dir=$env:TEMP\fenderio-brand-edge",
+              "--screenshot=`"$dst`"", "--window-size=$($j.w),$($j.h)", "`"$src`"")
+    Start-Process $edge -ArgumentList $a -Wait
+    Write-Host "$($j.png)"
+}

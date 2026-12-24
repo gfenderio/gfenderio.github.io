@@ -2,6 +2,7 @@
 # copy checker and the asset notes out of the published site.
 exclude:
   - skills.md
+  - DESIGN.md
   - tools/
   - assets/README.md
   - README.md

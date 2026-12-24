@@ -12,6 +12,11 @@
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     // ---- Language ----
+    // The signature period: a title's closing full stop is drawn in the brand colour.
+    function dotTitle(html) {
+        return html.replace(/\.\s*$/, '<span class="t-dot">.</span>');
+    }
+
     // persist = false for a language that came from the link (?lang=), so a
     // shared link never overwrites the visitor's own saved choice.
     function applyLanguage(lang, persist) {
@@ -22,7 +27,7 @@
             var val = dict[el.getAttribute("data-i18n")];
             if (val == null) return;
             // Values are our own trusted strings and may contain HTML / entities.
-            el.innerHTML = val;
+            el.innerHTML = el.classList.contains("section-title") ? dotTitle(val) : val;
         });
 
         document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
