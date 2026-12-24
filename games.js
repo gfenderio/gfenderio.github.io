@@ -1,7 +1,7 @@
 // Games section (Fenderio Games): the studio splash, the dark page and the hover clips.
 //
 // 1. The first time the splash stage comes on screen in a visit, the Fenderio Games splash plays there
-//    (studio/, copied from the Putus repo, silent on the site). It never closes to black: it stays on its
+//    (studio/, copied from the Pixelheim repo with its longship cameo, silent on the site). It never closes to black: it stays on its
 //    finished logo, still animating. Later in the same visit it starts on the finished logo.
 // 2. While the Games section fills the middle of the screen, the page takes the splash's night colours
 //    (html.games-dark, style.css); it goes back to white when the section scrolls away. On the first
@@ -9,8 +9,8 @@
 // 3. The stage is playable: letters hop under the cursor, a click bounces one, a click elsewhere replays
 //    the splash with the next game's cameo.
 // 4. Each game's cover plays a 10 second silent clip on hover, or on touch screens while it is in view.
-import { createSplash, layout, T, VARIANTS } from './studio/splash.js?v=20261117a';
-import { PAL, drawSmall } from './studio/logo.js?v=20261117a';
+import { createSplash, layout, T, VARIANTS } from './studio/splash.js?v=20261224a';
+import { PAL, drawSmall } from './studio/logo.js?v=20261224a';
 
 const root = document.documentElement;
 const section = document.getElementById('play');

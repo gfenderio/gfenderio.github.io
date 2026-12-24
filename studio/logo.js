@@ -21,6 +21,13 @@ export const PAL = {
   tire:   '#1B1C2B', // tyres
   canvas: '#24252E', // bajaj canvas roof (black, like the real ones)
   canvasL:'#4B4D5E', // canvas roof top light
+  woodL:  '#CC8E56', // longship planks (THE LAST PIXEL), same wood as the game's ship
+  wood:   '#985A3A',
+  woodD:  '#643430',
+  sail:   '#CE363C', // longship sail stripes, red and cream as in the game
+  sailD:  '#8E2430',
+  sea:    '#1F4E79', // the water under the longship
+  lastPixel: '#5CF2FF', // the last pixel, burning at the masthead
   sparks: ['#F9C74F', '#F3722C', '#EF476F', '#06D6A0', '#118AB2', '#FFF3B0'],
 };
 

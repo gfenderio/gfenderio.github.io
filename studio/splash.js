@@ -3,18 +3,20 @@
 // except a game's very first launch, which plays its own cameo: createSplash({ home: 'gian' }).
 //   gian  - Gian (PUTUS!) sprints in and headbutts the F
 //   bajaj - an orange bajaj (NUSAPURA DRIVE) zooms past and its wind lifts the letters
+//   longship - a Viking longship (THE LAST PIXEL) sails past, the last pixel at its masthead, and its swell lifts the letters
 // hold: true never closes: it stays on the finished logo, still animating (stars, shine, Gian), as on fenderio.com.
 // poke(i, big) makes letter i hop (big: a click, rippling to its neighbours); letterAt(x, y, w, h) finds it.
 // Drop-in: createSplash(), then each frame splash.update(dt) and splash.render(ctx, w, h)
 // with a Canvas 2D context, and splash.tap() on any click, touch or key.
 // Browsers only allow sound after the first input, so it waits on "TAP TO START"
 // unless audio is already running.
-import { Sound, audioIsRunning } from './littlejs-shim.js'; // site copy: silent stand-in for LittleJS (the page's CSP allows no import map)
-import { PAL, LETTERS, WORD_W, BIG_W, BIG_H, drawBig, drawSmall, logoPixels, BAYER } from './logo.js?v=20261117a';
-import { GIAN_SHEET, GIAN_W, GIAN_H, GF, GIAN_RUN } from './gian-sheet.js?v=20261117a';
-import { drawBajaj, BAJAJ_W } from './bajaj.js?v=20261117a';
+import { Sound, audioIsRunning } from './littlejs-shim.js?v=20261224a'; // site copy: silent stand-in for LittleJS (the page's CSP allows no import map)
+import { PAL, LETTERS, WORD_W, BIG_W, BIG_H, drawBig, drawSmall, logoPixels, BAYER } from './logo.js?v=20261224a';
+import { GIAN_SHEET, GIAN_W, GIAN_H, GF, GIAN_RUN } from './gian-sheet.js?v=20261224a';
+import { drawBajaj, BAJAJ_W } from './bajaj.js?v=20261224a';
+import { drawLongship, SHIP_W } from './longship.js?v=20261224a';
 
-export const VARIANTS = ['gian', 'bajaj'];
+export const VARIANTS = ['gian', 'bajaj', 'longship'];
 
 // Timeline in seconds after the start tap. Tune here.
 export const T = {
@@ -30,6 +32,7 @@ export const T = {
   domino: .04,                         // letters hop one after another, left to right
   bajajMid: 1.55, bajajCruise: 45, bajajZoom: 200, // centred on the word at bajajMid; zooms in, cruises past slowly, zooms off
   honk: [1.47, 1.6],
+  shipMid: 1.6, shipCruise: 34, shipZoom: 150, horn: 1.3, // the longship glides slower than the bajaj
   crouch: .05, air: .2, land: .07, hop: 3,
   type0: 1.92, typeStep: .05,          // GAMES types in
   motif: [2.05, 2.14, 2.23],           // the studio's three notes: G, C, E
@@ -69,6 +72,8 @@ function sounds(play) {
     putt:  mk([.1, 0, 70, 0, .01, .03, 5, .3, 0, 0, 0, 0, 0, .4], 0),
     honk:  mk([.16, 0, 494, .005, .07, .04, 5, .5, 0, 0, 0, 0, 0, 0, 0, 0, .04], 0),
     whoosh: mk([.14, 0, 900, .05, .1, .25, 4, 1, -4], 0),
+    horn:  mk([.2, 0, 147, .08, .32, .3, 2, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, .05], 0),
+    splash: mk([.08, 0, 500, 0, .01, .08, 4, 1, -3], 0),
     close: mk([.12, 0, 700, 0, .05, .25, 5, .5, -5], 0),
   };
 }
@@ -98,14 +103,16 @@ const CX = (WORD_W - 1) / 2, CY = BIG_H / 2 - 1; // word centre in logo pixels
 const GX = -GIAN_W - 3, FEET = 18;              // Gian stands left of the word; feet (and the road) level with the bottom of GAMES
 // bajaj: rear edge x at time t. Offset from the word centre is cruise*u + zoom*u^3 (u = t - bajajMid),
 // so it rushes in, slows right down while it crosses the word (easy to see), then rushes off.
-const bajajOff = u => T.bajajCruise * u + T.bajajZoom * u * u * u;
-const bajajX = t => CX - BAJAJ_W / 2 + bajajOff(t - T.bajajMid);
-const bajajWhen = d => { let a = -3, b = 3; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; bajajOff(m) < d ? a = m : b = m; } return T.bajajMid + a; }; // inverse
+const PASS = { bajaj: () => [BAJAJ_W, T.bajajMid, T.bajajCruise, T.bajajZoom], longship: () => [SHIP_W, T.shipMid, T.shipCruise, T.shipZoom] };
+const passOff = (v, u) => { const [, , c, z] = PASS[v](); return c * u + z * u * u * u; };
+const passX = (v, t) => { const [w, mid] = PASS[v](); return CX - w / 2 + passOff(v, t - mid); };
+const passWhen = (v, d) => { const [, mid] = PASS[v](); let a = -3, b = 3; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; passOff(v, m) < d ? a = m : b = m; } return mid + a; }; // inverse
+const bajajX = t => passX('bajaj', t);
 // Final lockup per variant (x0, w, y0, h in logo pixels): Gian's includes him, the bajaj has driven off.
-const LOCKS = { gian: [GX, WORD_W - GX, FEET - GIAN_H, 21], bajaj: [-1, WORD_W + 2, -1, 20] };
+const LOCKS = { gian: [GX, WORD_W - GX, FEET - GIAN_H, 21], bajaj: [-1, WORD_W + 2, -1, 20], longship: [-1, WORD_W + 2, -1, 20] };
 const lockOf = v => { const [x0, w, y0, h] = LOCKS[v] || LOCKS.gian; return { x0, w, y0, h, cx: x0 + w / 2, cy: y0 + h / 2 }; };
 // letter i starts its hop: knocked by Gian in a domino, or lifted by the bajaj's wind once its rear passes the letter
-const hopAt = (i, v) => v === 'bajaj' ? bajajWhen(LETTERS[i].x + BIG_W + 1 - (CX - BAJAJ_W / 2)) : T.push + i * T.domino;
+const hopAt = (i, v) => PASS[v] ? passWhen(v, LETTERS[i].x + BIG_W + 1 - (CX - PASS[v]()[0] / 2)) : T.push + i * T.domino;
 
 // Integer scale and the screen position of logo pixel (0, 0) for a w x h canvas.
 export function layout(w, h, variant = 'gian') {
@@ -119,7 +126,7 @@ const SKY = Array.from({ length: 70 }, () => ({ fx: Math.random(), fy: Math.rand
 
 export function createSplash({ onDone, reducedMotion, autoStart = true, variant, variants = VARIANTS, home, play, hold = false } = {}) {
   variant = VARIANTS.includes(variant) ? variant : VARIANTS.includes(home) && firstLaunch(home) ? home : pick(variants);
-  const G = variant === 'gian', B = variant === 'bajaj', LK = lockOf(variant);
+  const G = variant === 'gian', B = variant === 'bajaj', SH = variant === 'longship', LK = lockOf(variant);
   const reduced = reducedMotion ?? (typeof matchMedia != 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const touch = typeof navigator != 'undefined' && navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches;
   const targets = logoPixels();
@@ -276,6 +283,14 @@ export function createSplash({ onDone, reducedMotion, autoStart = true, variant,
         T.honk.forEach((hk, k) => cross(hk) && sfx.honk.play(undefined, 1, k ? 1.26 : 1));
         if (cross(T.bajajMid + .45)) sfx.whoosh.play(); // revs and zooms off
       }
+      if (SH) { // a war horn as it comes in, oar splashes, a foam wake behind it, a rush of water as it leaves
+        const x = passX('longship', t), on = x > -ox0 - SHIP_W - 4 && x < -ox0 + sw0 + 4;
+        if (cross(T.horn)) sfx.horn.play();
+        if (on && (t * 6 | 0) !== (t0 * 6 | 0)) sfx.splash.play(undefined, .5 + clamp01(1 - Math.abs(x + SHIP_W / 2 - CX) / 90) * .5, rand(.9, 1.1));
+        if (on && (t * 20 | 0) !== (t0 * 20 | 0))
+          bits.push({ x: x + rand(0, 3), y: FEET + 1, vx: rand(-16, -6), vy: rand(-8, -2), g: 30, life: rand(.25, .45), c: Math.random() < .5 ? PAL.cream : PAL.glass });
+        if (cross(T.shipMid + .5)) sfx.whoosh.play(undefined, .6, .7);
+      }
     }
 
     LETTERS.forEach((L, i) => {
@@ -291,7 +306,7 @@ export function createSplash({ onDone, reducedMotion, autoStart = true, variant,
       }
       if (!reduced) {
         const s0 = hopAt(i, variant), landAt = s0 + T.crouch + T.air;
-        if (cross(s0 + T.crouch)) sfx.hop.play(undefined, B ? .6 : 1, semi(i)); // the wave climbs in pitch
+        if (cross(s0 + T.crouch)) sfx.hop.play(undefined, B || SH ? .6 : 1, semi(i)); // the wave climbs in pitch
         if (cross(landAt)) {
           const last = i === LETTERS.length - 1;
           sfx.land.play(undefined, last ? 1 : .4);
@@ -403,6 +418,22 @@ export function createSplash({ onDone, reducedMotion, autoStart = true, variant,
         for (const [ly, len] of [[FEET - 12, 6], [FEET - 8, 9], [FEET - 4, 5]])
           for (let k = 0; k < len; k++) px(Math.round(x) - 3 - k - (t * 40 | 0) % 2, ly, k < 2 ? PAL.cream : PAL.dim2);
         drawBajaj(px, Math.round(x), FEET, (t * 24 | 0) % 2, t * 30 | 0);
+      }
+    }
+
+    if (SH && !reduced) { // the longship rides a short strip of sea that travels with it
+      const x = Math.round(passX('longship', t));
+      if (x > -ox0 - SHIP_W - 14 && x < -ox0 + sw0 + 14) {
+        const ph = t * 8 | 0;
+        for (let k = -10; k < SHIP_W + 6; k++) {
+          const fade = k < 0 ? -k / 10 : 0; // the wake thins out behind it
+          if (BAYER[(k & 3) * 4 + (ph & 3)] < fade * 16) continue;
+          const crest = (k + ph) % 6 < 2;
+          px(x + k, FEET + 1, crest ? PAL.cream : PAL.glassD);
+          px(x + k, FEET + 2, PAL.sea);
+        }
+        drawLongship(px, x, FEET + 1, (t * 3 | 0) % 2, (t * 5 | 0) % 2);
+        for (let k = 0; k < 3; k++) px(x + SHIP_W - 2 + k, FEET - (k + ph) % 3, PAL.cream); // bow spray
       }
     }
 
