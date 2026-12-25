@@ -247,4 +247,9 @@ def header(slug, title, line1, line2, cover, align="xMidYMid"):
 header("pixelheim", "PIXELHEIM", "VIKING ROGUELITE", "COMMUNITY FAVORITE", "pixelheim-cover.jpg", "xMidYMax")
 header("putus", "PUTUS!", "KITE FIGHT ARCADE", "WAVEDASH WINNER", "putus-cover.png", "xMidYMax")
 header("nusapura", "NUSAPURA", "DRIVE · BAJAJ SIM", "EPIC AI MEGAJAM", "nusapura-cover.jpg")
+# Avatar, 512x512: the 16x16 pixel mark with the gold period.
+cv = Canvas(512, 512, 32)
+fill(cv, NIGHT)
+mark(cv, 0, 0)
+write("avatar.svg", cv.svg())
 print("ok")

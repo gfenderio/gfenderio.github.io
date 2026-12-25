@@ -1,4 +1,4 @@
-﻿# Screenshots tools/brand/out/*.html into the site's PNG icons with headless Edge.
+# Screenshots tools/brand/out/*.html into the site's PNG icons with headless Edge.
 # Run from anywhere after build.py.
 $repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $out  = Join-Path $PSScriptRoot 'out'
@@ -9,7 +9,7 @@ $jobs = @(
     @{ html = 'og-image.html';         png = 'assets\og-image.png';    w = 1200; h = 630 }
 )
 # itch.io kit from itch.py
-foreach ($n in @(@('banner', 960, 200), @('background', 192, 192), @('divider', 960, 32),
+foreach ($n in @(@('banner', 960, 200), @('avatar', 512, 512), @('background', 192, 192), @('divider', 960, 32),
                  @('header-pixelheim', 960, 200), @('header-putus', 960, 200), @('header-nusapura', 960, 200))) {
     $jobs += @{ html = "itch\$($n[0]).svg"; png = "assets\brand\itch\$($n[0]).png"; w = $n[1]; h = $n[2] }
 }
