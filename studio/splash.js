@@ -10,11 +10,11 @@
 // with a Canvas 2D context, and splash.tap() on any click, touch or key.
 // Browsers only allow sound after the first input, so it waits on "TAP TO START"
 // unless audio is already running.
-import { Sound, audioIsRunning } from './littlejs-shim.js?v=20261225a'; // site copy: silent stand-in for LittleJS (the page's CSP allows no import map)
-import { PAL, LETTERS, WORD_W, BIG_W, BIG_H, drawBig, drawSmall, logoPixels, BAYER } from './logo.js?v=20261225a';
-import { GIAN_SHEET, GIAN_W, GIAN_H, GF, GIAN_RUN } from './gian-sheet.js?v=20261225a';
-import { drawBajaj, BAJAJ_W } from './bajaj.js?v=20261225a';
-import { drawLongship, SHIP_W } from './longship.js?v=20261225a';
+import { Sound, audioIsRunning } from './littlejs-shim.js?v=20261225b'; // site copy: silent stand-in for LittleJS (the page's CSP allows no import map)
+import { PAL, LETTERS, WORD_W, BIG_W, BIG_H, drawBig, drawSmall, logoPixels, BAYER } from './logo.js?v=20261225b';
+import { GIAN_SHEET, GIAN_W, GIAN_H, GF, GIAN_RUN } from './gian-sheet.js?v=20261225b';
+import { drawBajaj, BAJAJ_W } from './bajaj.js?v=20261225b';
+import { drawLongship, SHIP_W } from './longship.js?v=20261225b';
 
 export const VARIANTS = ['gian', 'bajaj', 'longship'];
 

@@ -8,6 +8,12 @@ $jobs = @(
     @{ html = 'apple-touch-icon.html'; png = 'apple-touch-icon.png';   w = 180;  h = 180 },
     @{ html = 'og-image.html';         png = 'assets\og-image.png';    w = 1200; h = 630 }
 )
+# itch.io kit from itch.py
+foreach ($n in @(@('banner', 960, 200), @('background', 192, 192), @('divider', 960, 32),
+                 @('header-pixelheim', 960, 200), @('header-putus', 960, 200), @('header-nusapura', 960, 200))) {
+    $jobs += @{ html = "itch\$($n[0]).svg"; png = "assets\brand\itch\$($n[0]).png"; w = $n[1]; h = $n[2] }
+}
+New-Item -ItemType Directory -Force (Join-Path $repo 'assets\brand\itch') | Out-Null
 foreach ($j in $jobs) {
     $src = 'file:///' + ((Join-Path $out $j.html) -replace '\\', '/')
     $dst = Join-Path $repo $j.png

@@ -12,7 +12,7 @@ HTML = Path(__file__).parent / "out"
 BRAND.mkdir(parents=True, exist_ok=True)
 HTML.mkdir(exist_ok=True)
 
-INK, PAPER, RED, LIME, NIGHT = "#171717", "#FAFAFA", "#E63B2E", "#B4F000", "#14141F"
+INK, PAPER, RED, GOLD, NIGHT = "#171717", "#FAFAFA", "#E63B2E", "#F9C74F", "#14141F"
 
 # The mark, in a 512 box: F = stem + top arm + middle arm; the period sits on the
 # baseline (y=408) where the F's bottom arm would be.
@@ -35,7 +35,7 @@ def tile(bg=INK, fg=PAPER, dot=RED, rx=112):
     return f'<rect width="512" height="512" rx="{rx}" fill="{bg}"/>' + mark(fg, dot)
 
 
-def pixel(bg=NIGHT, fg=PAPER, dot=LIME):
+def pixel(bg=NIGHT, fg=PAPER, dot=GOLD):
     out = [f'<rect width="512" height="512" fill="{bg}"/>']
     for r, line in enumerate(PIX):
         for c, ch in enumerate(line):

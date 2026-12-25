@@ -36,7 +36,7 @@ The source of truth is `tools/brand/build.py`. It writes `favicon.svg` and
 | `assets/brand/fenderio-icon-light.svg` | Light tile, on dark surfaces |
 | `assets/brand/fenderio-mark.svg` | Mark alone, ink on light |
 | `assets/brand/fenderio-mark-light.svg` | Mark alone, paper on dark |
-| `assets/brand/fenderio-games-pixel.svg` | Arcade: 16×16 pixel mark, lime period |
+| `assets/brand/fenderio-games-pixel.svg` | Arcade: 16×16 pixel mark, gold period |
 
 **Rules**
 
@@ -45,7 +45,7 @@ The source of truth is `tools/brand/build.py`. It writes `favicon.svg` and
 - Do not move, recolour or resize the period on its own.
 - No gradients, outlines, shadows or rotation on the mark.
 - The Studio mark keeps its red period everywhere, even in Arcade
-  surroundings. Only the pixel mark carries lime.
+  surroundings. Only the pixel mark carries gold.
 
 ## Colour
 
@@ -55,17 +55,17 @@ The source of truth is `tools/brand/build.py`. It writes `favicon.svg` and
 | `--canvas` | `#ffffff` | `#1c1d2b` | Cards |
 | `--ink` | `#171717` | `#f2efe8` | Headings, primary buttons |
 | `--body` | `#4d4d4d` | `#b9bad3` | Body text |
-| `--brand` | `#e63b2e` kite red | `#b4f000` lime | The period, dots, rules, progress lines |
-| `--link` | `#c22a1e` | `#b4f000` | Link text |
-| `--link-deep` | `#b3261e` | `#d4ff5c` | Small link text, hover |
+| `--brand` | `#e63b2e` kite red | `#f9c74f` gold | The period, dots, rules, progress lines |
+| `--link` | `#c22a1e` | `#f9c74f` | Link text |
+| `--link-deep` | `#b3261e` | `#ffd27a` | Small link text, hover |
 
 Contrast (WCAG): `--brand` red is 4.0:1 on `#fafafa`, so it is for marks and
 large type only. Text links use `--link` (5.5:1) or `--link-deep` (6.3:1).
-Lime is 13:1 on `#14141f`; never put lime on a light surface.
+Gold is 11:1 on `#14141f`; never put gold on a light surface.
 
 Accent discipline:
 
-- One accent per mode. Studio never shows lime; Arcade never shows red,
+- One accent per mode. Studio never shows gold; Arcade never shows red,
   except the Studio mark itself.
 - Primary buttons stay ink. Red is never a button fill, because red in UI
   also reads as *error*.
@@ -96,10 +96,10 @@ Accent discipline:
 
 ## Arcade mode (Fenderio Games)
 
-- Night `#14141f`, lime `#b4f000`, cream `#f2efe8`.
+- Night `#14141f`, gold `#f9c74f`, cream `#f2efe8`, dusk `#34375a`.
 - Pixel art at whole-pixel scales, `image-rendering: pixelated`.
 - The studio splash (`studio/logo.js`) draws the FENDERIO letters with the
-  lime ramp: face `#B4F000`, highlight `#E9FF9E`, shade `#5F8F00`.
+  gold ramp: face `#F9C74F`, highlight `#FFF3B0`, shade `#E8833A`.
 
 ### itch.io theme
 
@@ -107,8 +107,8 @@ Accent discipline:
 |---|---|
 | Background | `#14141F` |
 | Text | `#F2EFE8` |
-| Link | `#B4F000` |
-| Button background | `#B4F000` |
+| Link | `#F9C74F` |
+| Button background | `#F9C74F` |
 | Button text | `#171717` |
 | Avatar | `assets/brand/fenderio-games-pixel.svg`, exported as PNG |
 

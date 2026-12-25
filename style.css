@@ -2,7 +2,7 @@
    Gilang Fenderio — portfolio
    Design language: Fenderio "F." (see DESIGN.md). Black and white
    precision, Geist, hairlines, stacked subtle shadows, pill CTAs.
-   One accent per mode: Studio red here, Arcade lime in the Games section.
+   One accent per mode: Studio red here, Arcade gold in the Games section.
    The red period is the signature: it ends the logo, the nav wordmark and
    every section title. It means "done, out the door".
 
@@ -3260,10 +3260,10 @@ html.games-dark {
     --body: #b9bad3;
     --mute: #8c8eae;
     --on-primary: #14141f;
-    /* Arcade mode: lime replaces red while the Games section is on screen. */
-    --brand: #b4f000;
-    --link: #b4f000;
-    --link-deep: #d4ff5c;
+    /* Arcade mode: gold replaces red while the Games section is on screen. */
+    --brand: #f9c74f;
+    --link: #f9c74f;
+    --link-deep: #ffd27a;
     color-scheme: dark;
 }
 
